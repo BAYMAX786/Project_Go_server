@@ -1,9 +1,9 @@
 # Go binaries
 *.exe
 *.exe~
-# *.dll
-# *.so
-# *.dylib
+*.dll
+*.so
+*.dylib
 
 # Test files
 *.test
