@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"os"
 
+	"github.com/BAYMAX786/Project_1/controller"
 	"github.com/go-chi/chi"
 	"github.com/go-chi/cors"
 	"github.com/joho/godotenv"
@@ -31,8 +32,8 @@ func main() {
 	}))
 
 	v1Router := chi.NewRouter()
-	v1Router.Get("/healthz", handlerReadiness)
-	v1Router.Get("/err", handlerErr)
+	v1Router.Get("/healthz", controller.HandlerReadiness)
+	v1Router.Get("/err", controller.HandlerErr)
 
 	router.Mount("/v1", v1Router)
 	server := &http.Server{

@@ -1,20 +1,19 @@
-package main
+package controller
 
 import (
 	"encoding/json"
 	"log"
 	"net/http"
+
+	"github.com/BAYMAX786/Project_1/models"
 )
 
 func respondWithError(w http.ResponseWriter, code int, msg string) {
 	if code > 499 {
 		log.Println("responding with 5XX error", msg)
 	}
-	type errResponse struct {
-		Error string `json:"error"`
-	}
 
-	respondWithJSON(w, code, errResponse{
+	respondWithJSON(w, code, models.ErrorResponse{
 		Error: msg,
 	})
 
